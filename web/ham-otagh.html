@@ -77,6 +77,58 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 }
 @media(max-width:380px){.calendar-wide{min-width:700px}.top-actions{max-width:66%}}
 
+
+/* Mobile responsiveness: auth modals, virtual keyboard, and narrow screens. */
+.modal-backdrop{
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+}
+.modal{
+  width:min(430px, 100%);
+  min-width:0;
+  max-width:100%;
+  max-height:calc(100vh - 40px);
+  max-height:calc(100dvh - max(24px, env(safe-area-inset-top)) - max(24px, env(safe-area-inset-bottom)));
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  overflow-wrap:anywhere;
+}
+.modal form,.modal .field,.modal input,.modal-actions{min-width:0;max-width:100%}
+.modal .field input{width:100%;min-width:0}
+.modal h2{padding-left:34px;overflow-wrap:anywhere}
+.modal p{overflow-wrap:anywhere}
+@media(max-width:650px){
+  .modal-backdrop{display:flex;align-items:center;justify-content:center;padding:12px 10px max(12px, env(safe-area-inset-bottom));}
+  .modal{width:100%;padding:24px 17px 18px;border-radius:15px;max-height:calc(100vh - 24px);max-height:calc(100dvh - max(24px, env(safe-area-inset-top)) - max(24px, env(safe-area-inset-bottom)));}
+  .modal-close{left:10px;top:10px;min-width:34px;min-height:34px;display:grid;place-items:center;z-index:2}
+  .modal h2{font-size:19px;line-height:1.6;margin-top:10px}
+  .modal p{font-size:12px;line-height:1.9;margin-bottom:12px}
+  .auth-tabs{margin:13px 0}
+  .auth-tabs button{min-height:40px}
+  .modal .field{margin-bottom:11px}
+  .modal .field input{font-size:16px;padding:11px 10px;min-height:44px}
+  .modal-actions{gap:8px;flex-wrap:wrap}
+  .modal-actions button{min-width:0;min-height:44px;white-space:normal;line-height:1.6}
+}
+@media(max-width:360px){
+  .modal-backdrop{padding-inline:7px}
+  .modal{padding:22px 13px 15px}
+  .modal h2{font-size:17px}
+  .modal-actions{flex-direction:column}
+  .modal-actions button{width:100%;flex:none}
+  .top-actions{max-width:68%}
+  .top-actions .btn{white-space:normal;text-align:center}
+}
+@media(max-height:620px){
+  .modal-backdrop{align-items:flex-start}
+  .modal{margin-block:4px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+}
+
 </style>
 
 <style id="persistent-error-and-grid-alignment">
@@ -119,9 +171,9 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
       <div class="calendar-toolbar">
         <div><h2>تقویم اتاق</h2><p id="week-label">برنامه هفتگی</p></div>
         <div class="cal-controls">
-          <button class="btn square" id="prev-week" type="button" aria-label="هفته قبل">‹</button>
+          <button class="btn square" id="prev-week" type="button" aria-label="هفته قبل">›</button>
           <button class="btn" id="this-week" type="button">این هفته</button>
-          <button class="btn square" id="next-week" type="button" aria-label="هفته بعد">›</button>
+          <button class="btn square" id="next-week" type="button" aria-label="هفته بعد">‹</button>
           <button class="btn square" id="refresh-btn" type="button" title="تازه‌سازی">↻</button>
         </div>
       </div>
