@@ -128,6 +128,7 @@ def init_db() -> None:
             full_name TEXT NOT NULL,
             password_hash TEXT NOT NULL,
             role TEXT NOT NULL CHECK(role IN ('user','admin')),
+            approval_status TEXT NOT NULL DEFAULT 'pending' CHECK(approval_status IN ('pending','approved','rejected')),
             created_at TEXT NOT NULL
         );
         CREATE TABLE IF NOT EXISTS sessions (
@@ -153,16 +154,22 @@ def init_db() -> None:
         CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings(user_id);
         CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
         """)
+        # Upgrade policy: previously existing regular accounts also require administrator review.
+        # Clear their old sessions so they must sign in again after approval.
+        user_columns = {row["name"] for row in con.execute("PRAGMA table_info(users)").fetchall()}
+        if "approval_status" not in user_columns:
+            con.execute("ALTER TABLE users ADD COLUMN approval_status TEXT NOT NULL DEFAULT 'pending'")
+            con.execute("DELETE FROM sessions WHERE user_id IN (SELECT id FROM users WHERE role='user')")
         # The environment-configured admin account is created/rotated on service start.
         con.execute("BEGIN IMMEDIATE")
         existing = con.execute("SELECT id FROM users WHERE username = ?", (ADMIN_USERNAME,)).fetchone()
         new_hash = password_hash(ADMIN_PASSWORD)
         if existing:
-            con.execute("UPDATE users SET password_hash=?, role='admin', full_name=? WHERE id=?",
+            con.execute("UPDATE users SET password_hash=?, role='admin', full_name=?, approval_status='approved' WHERE id=?",
                         (new_hash, "مدیر سامانه", existing["id"]))
         else:
-            con.execute("INSERT INTO users(username,full_name,password_hash,role,created_at) VALUES(?,?,?,?,?)",
-                        (ADMIN_USERNAME, "مدیر سامانه", new_hash, "admin", iso_now()))
+            con.execute("INSERT INTO users(username,full_name,password_hash,role,approval_status,created_at) VALUES(?,?,?,?,?,?)",
+                        (ADMIN_USERNAME, "مدیر سامانه", new_hash, "admin", "approved", iso_now()))
         con.execute("DELETE FROM sessions WHERE expires_at < ?", (iso_now(),))
         con.commit()
 
@@ -269,6 +276,7 @@ class Handler(BaseHTTPRequestHandler):
                 SELECT u.id,u.username,u.full_name,u.role,s.expires_at
                 FROM sessions s JOIN users u ON u.id=s.user_id
                 WHERE s.token_hash=? AND s.expires_at > ?
+                  AND (u.role='admin' OR u.approval_status='approved')
             """, (digest, iso_now())).fetchone()
         return dict(row) if row else None
 
@@ -295,6 +303,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(200, {"user": public})
             if parsed.path == "/api/bookings":
                 return self.get_bookings(parse_qs(parsed.query))
+            if parsed.path == "/api/admin/users":
+                return self.get_pending_users()
             if parsed.path == "/api/export":
                 return self.export_csv(parse_qs(parsed.query))
             if parsed.path in ("/", "/index.html", "/ham-otagh.html"):
@@ -324,6 +334,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.logout()
             if parsed.path == "/api/bookings":
                 return self.create_booking()
+            if parsed.path == "/api/admin/users/approval":
+                return self.change_user_approval()
             self.send_json(404, {"error": "مسیر درخواستی پیدا نشد."})
         except ApiError as e:
             self.send_json(e.status, {"error": e.message})
@@ -380,11 +392,11 @@ class Handler(BaseHTTPRequestHandler):
             if con.execute("SELECT 1 FROM users WHERE username=? COLLATE NOCASE", (username,)).fetchone():
                 con.rollback()
                 raise ApiError(409, "این نام کاربری قبلاً ثبت شده است.")
-            cur = con.execute("INSERT INTO users(username,full_name,password_hash,role,created_at) VALUES(?,?,?,?,?)",
-                              (username, full_name, password_hash(password), "user", iso_now()))
-            user_id = cur.lastrowid
+            cur = con.execute("INSERT INTO users(username,full_name,password_hash,role,approval_status,created_at) VALUES(?,?,?,?,?,?)",
+                              (username, full_name, password_hash(password), "user", "pending", iso_now()))
             con.commit()
-        return self.create_session(user_id, {"id": user_id, "username": username, "full_name": full_name, "role": "user"})
+        return self.send_json(202, {"ok": True, "pending_approval": True,
+                                    "message": "درخواست حساب ثبت شد و پس از تأیید مدیر فعال می‌شود."})
 
     def login(self):
         data = self.read_json()
@@ -401,7 +413,7 @@ class Handler(BaseHTTPRequestHandler):
             if len(hits) >= 8:
                 raise ApiError(429, "تعداد تلاش ناموفق زیاد است؛ ۱۰ دقیقه دیگر دوباره تلاش کنید.")
         with db_connect() as con:
-            row = con.execute("SELECT id,username,full_name,password_hash,role FROM users WHERE username=? COLLATE NOCASE", (username,)).fetchone()
+            row = con.execute("SELECT id,username,full_name,password_hash,role,approval_status FROM users WHERE username=? COLLATE NOCASE", (username,)).fetchone()
         # Do a dummy KDF when the username doesn't exist, to reduce user enumeration timing differences.
         valid = password_matches(password, row["password_hash"]) if row else password_matches(password, password_hash("constant-dummy-password"))
         if not row or not valid:
@@ -410,7 +422,47 @@ class Handler(BaseHTTPRequestHandler):
             raise ApiError(401, "نام کاربری یا رمز عبور اشتباه است.")
         with _login_lock:
             _login_attempts.pop(key, None)
+        if row["role"] != "admin" and row["approval_status"] == "pending":
+            raise ApiError(403, "حساب شما ثبت شده و در انتظار تأیید مدیر است. پس از تأیید می‌توانید وارد شوید.")
+        if row["role"] != "admin" and row["approval_status"] != "approved":
+            raise ApiError(403, "درخواست حساب شما تأیید نشده است. برای پیگیری با مدیر سامانه تماس بگیرید.")
         return self.create_session(row["id"], {"id": row["id"], "username": row["username"], "full_name": row["full_name"], "role": row["role"]})
+
+    def get_pending_users(self):
+        self.require_user(admin=True)
+        with db_connect() as con:
+            rows = con.execute("""
+                SELECT id, username, full_name, created_at
+                FROM users
+                WHERE role='user' AND approval_status='pending'
+                ORDER BY created_at ASC, id ASC
+            """).fetchall()
+        users = [{"id": r["id"], "username": r["username"],
+                  "full_name": r["full_name"], "created_at": r["created_at"]} for r in rows]
+        return self.send_json(200, {"users": users, "count": len(users)})
+
+    def change_user_approval(self):
+        self.require_user(admin=True)
+        data = self.read_json()
+        raw_id = data.get("user_id")
+        action = data.get("action")
+        if isinstance(raw_id, bool) or not isinstance(raw_id, int) or raw_id <= 0:
+            raise ApiError(400, "شناسه حساب نامعتبر است.")
+        if action not in ("approve", "reject"):
+            raise ApiError(400, "عملیات تأیید یا رد حساب معتبر نیست.")
+        with db_connect() as con:
+            con.execute("BEGIN IMMEDIATE")
+            target = con.execute("SELECT id, role, approval_status FROM users WHERE id=?", (raw_id,)).fetchone()
+            if not target or target["role"] != "user" or target["approval_status"] != "pending":
+                con.rollback()
+                raise ApiError(404, "درخواست در انتظار تأیید پیدا نشد؛ احتمالاً قبلاً رسیدگی شده است.")
+            if action == "approve":
+                con.execute("UPDATE users SET approval_status='approved' WHERE id=?", (raw_id,))
+            else:
+                # Only pending accounts can be rejected; no reservations can exist yet.
+                con.execute("DELETE FROM users WHERE id=? AND role='user' AND approval_status='pending'", (raw_id,))
+            con.commit()
+        return self.send_json(200, {"ok": True, "action": action})
 
     def create_session(self, user_id: int, user: dict):
         raw_token = secrets.token_hex(32)

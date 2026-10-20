@@ -13,6 +13,65 @@
 @media(max-width:1400px){.container{margin:0 4%}.layout{grid-template-columns:minmax(0,1fr) 300px}}
 @media(max-width:950px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.calendar-wide{min-width:850px}.container{padding-top:25px}.status{display:none}}
 @media(max-width:650px){.topbar{padding:12px 5%;min-height:72px;align-items:flex-start}.brand{font-size:21px}.brandmark{width:39px;height:39px}.brand small{font-size:8px}.top-actions{gap:6px;max-width:62%}.top-actions .btn{font-size:10px;padding:7px 9px}.container{margin:0 5%;padding-top:24px}.heading h1{font-size:23px}.heading p{font-size:10px}.overview{padding:14px;gap:7px;flex-wrap:wrap}.overview-main{min-width:100%}.room-icon{width:48px;height:48px}.overview-main strong{font-size:14px}.stat{flex:1;border-right:0;border-top:1px solid #dde4d6;padding:9px 4px 0;min-width:0}.stat strong{font-size:17px}.stat span{font-size:9px}.calendar-toolbar{padding:17px 13px}.calendar-toolbar h2{font-size:14px}.calendar-toolbar p{font-size:9px}.cal-controls{gap:5px}.cal-controls .btn{font-size:10px;padding:7px 8px}.calendar-wide{min-width:820px}.timeline{height:480px}.side{display:flex}.booking-form{padding:18px}.agenda{padding:17px}.agenda-row{gap:9px}.agenda-details{width:100%;padding-right:43px}.agenda-time{font-size:10px}.footer{flex-direction:column}.modal{padding:25px 20px}.row-fields{grid-template-columns:1fr}.role-chip{display:none}}
+
+/* UX refinement: contain horizontal scrolling within the calendar and clarify selection. */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+.container{width:min(1370px,92%);margin-inline:auto}
+.layout,.layout>*,.side,.panel{min-width:0}
+.layout>.panel{width:100%;max-width:100%}
+.cal-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#d1ddd0 transparent}
+.calendar-wide{width:100%;min-width:780px}
+.timeline{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
+.time-grid{width:100%;min-width:0}
+.day-heads,.time-grid{min-width:0}
+.day-column,.hour-labels{min-width:0}
+.calendar-toolbar{min-width:0}
+.calendar-footer{align-items:center}
+.calendar-footer .push{margin-right:0;flex:1 1 100%;color:#6e8b71}
+.slot-hit{z-index:2}
+.selected-range{position:absolute;left:2px;right:2px;border:1px solid #429064;border-radius:6px;background:#8ec39a55;pointer-events:none;z-index:1}
+.booking{z-index:3}
+.slot-hit:hover:not(:disabled){background:#cfe5d177}
+.selection-summary{background:#f2f7f0;border:1px solid #dce9d8;border-radius:9px;color:#42724c;padding:10px 11px;margin:0 0 14px;font-size:11px;line-height:1.8;display:flex;gap:7px;align-items:flex-start}
+.selection-summary strong{font-weight:700}
+.approval-panel{margin-top:22px;padding:22px}
+.approval-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.approval-heading h2{font-size:15px}
+.approval-heading p{font-size:10px;color:var(--muted);line-height:1.8;margin-top:5px}
+.approval-count{min-width:32px;height:32px;padding:0 9px;border-radius:10px;background:#fff4e4;color:#9a6c2d;display:grid;place-items:center;font-size:12px;font-weight:700}
+.pending-list{display:grid;gap:10px}
+.pending-empty{padding:22px 12px;text-align:center;color:#7c8c78;background:#f7faf5;border:1px dashed #dfe8da;border-radius:10px;font-size:11px;line-height:2}
+.pending-user{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #e6ece2;border-radius:12px;background:#fff;min-width:0}
+.pending-avatar{width:39px;height:39px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:#edf4e7;color:#557c50;font-size:16px;font-weight:700}
+.pending-meta{min-width:0;flex:1}
+.pending-meta strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.pending-meta span,.pending-meta small{display:block;font-size:10px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.pending-actions{display:flex;gap:7px;flex-wrap:wrap}
+.pending-actions .btn{font-size:10px;padding:8px 10px}
+.btn.approve{background:#edf6ed;border-color:#cfe2cc;color:#2c7245}
+.btn.approve:hover{background:#dff0df}
+.btn.reject{background:#fff7f4;border-color:#f0ddd5;color:#a65343}
+.calendar-scroll-tip{display:none;padding:8px 14px;font-size:10px;color:#71866e;background:#f7faf5;border-bottom:1px solid #edf0e8}
+@media(max-width:950px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .layout>.panel{min-width:0}
+  .calendar-wide{min-width:760px}
+  .calendar-scroll-tip{display:block}
+  .side{min-width:0}
+}
+@media(max-width:650px){
+  .container{width:90%;margin-inline:auto}
+  .calendar-wide{min-width:730px}
+  .calendar-toolbar{align-items:flex-start}
+  .cal-controls{justify-content:flex-start;max-width:100%}
+  .calendar-footer .push{flex-basis:100%}
+  .approval-panel{padding:16px}
+  .pending-user{align-items:flex-start;flex-wrap:wrap}
+  .pending-actions{width:100%;padding-right:51px}
+  .pending-actions .btn{flex:1}
+}
+@media(max-width:380px){.calendar-wide{min-width:700px}.top-actions{max-width:66%}}
+
 </style>
 </head>
 <body>
@@ -45,6 +104,7 @@
           <button class="btn square" id="refresh-btn" type="button" title="تازه‌سازی">↻</button>
         </div>
       </div>
+      <div class="calendar-scroll-tip">برای دیدن همه روزهای هفته، تقویم را به چپ و راست بکشید.</div>
       <div class="cal-scroll"><div class="calendar-wide">
         <div id="day-heads" class="day-heads"></div>
         <div class="timeline" id="timeline"><div id="time-grid" class="time-grid"></div></div>
@@ -56,6 +116,10 @@
       <section class="panel login-prompt" id="login-prompt"><div class="large-icon">♙</div><h2>برای رزرو وارد شوید</h2><p>برنامه زمان‌بندی و خروجی هفتگی بدون ورود قابل مشاهده است. برای ثبت رزرو، یک حساب کاربری بسازید یا وارد شوید.</p><button class="btn primary" id="prompt-login" type="button">ورود به حساب</button><button class="btn" id="prompt-register" type="button">ساخت حساب کاربری</button></section>
     </aside>
   </div>
+  <section id="admin-approval-panel" class="panel approval-panel hidden" aria-live="polite">
+    <div class="approval-heading"><div><h2>درخواست‌های حساب کاربری</h2><p>حساب‌های تازه پس از تأیید مدیر فعال می‌شوند. تا آن زمان امکان ورود و ثبت رزرو ندارند.</p></div><span class="approval-count" id="pending-count">۰</span></div>
+    <div id="pending-list" class="pending-list"><div class="pending-empty">در حال دریافت درخواست‌ها…</div></div>
+  </section>
   <section class="panel agenda"><div class="agenda-heading"><div><h2 id="agenda-title">رزروهای روز انتخاب‌شده</h2><p style="font-size:10px;color:var(--muted);margin-top:4px">اطلاعات تماس افراد دیگر نمایش داده نمی‌شود.</p></div><span class="count" id="day-count">۰ رزرو</span></div><div id="agenda-list"></div></section>
   <footer class="footer"><span>هم‌اتاق · سامانه مدیریت رزرو اتاق مشترک</span><span>تقویم شمسی · منطقه زمانی تهران · به‌روزرسانی خودکار</span></footer>
 </main>
@@ -74,7 +138,7 @@ const fmtTime = (m) => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%6
 const minute = (s) => {const a=s.split(':').map(Number);return a[0]*60+a[1]};
 const timeOptions = (last=true) => {let a='';for(let m=0;m<=1440;m+=15){if(m===1440&&!last)continue;a+=`<option value="${m}">${fmtTime(m)}</option>`;}return a;};
 const esc = (x) => String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let today=localDay(), selected=today, week=weekStart(today), bookings=[], currentUser=null, busy=false, noticeTimer=null, pollTimer=null, authMode='login';
+let today=localDay(), selected=today, week=weekStart(today), bookings=[], currentUser=null, busy=false, noticeTimer=null, pollTimer=null, authMode='login', selectedSlot=null, bookingFormRole=null, pendingUsersLoading=false;
 async function api(url, options={}) {
   const opts={credentials:'same-origin',cache:'no-store',...options,headers:{...(options.headers||{})}};
   if(opts.body && typeof opts.body!=='string'){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(opts.body)}
@@ -86,21 +150,26 @@ function showError(message){$('#error-box').textContent=message;$('#error-box').
 function toast(message){const el=$('#notice');el.textContent=message;el.classList.remove('hidden');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.classList.add('hidden'),4500)}
 function updateAuthUI(){
   $('#auth-btn').classList.toggle('hidden',!!currentUser);$('#account-label').classList.toggle('hidden',!currentUser);$('#logout-btn').classList.toggle('hidden',!currentUser);$('#login-prompt').classList.toggle('hidden',!!currentUser);$('#booking-card').classList.toggle('hidden',!currentUser);
-  if(currentUser){$('#account-label').textContent=`${currentUser.role==='admin'?'مدیر':'کاربر'}: ${currentUser.full_name}`;$('#logout-btn').textContent='خروج';}
+  const isAdmin=!!currentUser&&currentUser.role==='admin';
+  $('#admin-approval-panel').classList.toggle('hidden',!isAdmin);
+  if(currentUser){$('#account-label').textContent=`${isAdmin?'مدیر':'کاربر'}: ${currentUser.full_name}`;$('#logout-btn').textContent='خروج';}
   $('#sync-label').textContent='متصل به سرور';
   $('#sync-label').previousElementSibling.style.background='#55966d';
   renderBookings();
+  if(isAdmin)loadPendingUsers();
+  else { $('#pending-count').textContent='۰'; $('#pending-list').innerHTML='<div class="pending-empty">این بخش فقط برای مدیر سامانه قابل مشاهده است.</div>'; }
 }
 async function loadSession(){try{const r=await api('/api/session');currentUser=r.user;updateAuthUI()}catch(e){currentUser=null;updateAuthUI();showError('ارتباط با سرور برقرار نشد: '+e.message)}}
-async function loadBookings(){try{const r=await api(`/api/bookings?from=${week}&to=${shift(week,6)}`);bookings=r.bookings||[];if(!r.user&&currentUser){currentUser=null;updateAuthUI()}$('#sync-label').textContent='همگام با سرور';$('#sync-label').previousElementSibling.style.background='#55966d';showError('');renderBookings()}catch(e){$('#sync-label').textContent='خطا در اتصال';$('#sync-label').previousElementSibling.style.background='#bc8a50';showError(e.message||'دریافت برنامه ممکن نشد.')}}
+async function loadBookings(){try{const r=await api(`/api/bookings?from=${week}&to=${shift(week,6)}`);bookings=r.bookings||[];if(!r.user&&currentUser){currentUser=null;updateAuthUI()}$('#sync-label').textContent='همگام با سرور';$('#sync-label').previousElementSibling.style.background='#55966d';showError('');renderBookings();if(currentUser&&currentUser.role==='admin')loadPendingUsers()}catch(e){$('#sync-label').textContent='خطا در اتصال';$('#sync-label').previousElementSibling.style.background='#bc8a50';showError(e.message||'دریافت برنامه ممکن نشد.')}}
 function renderBookings(){
   const days=Array.from({length:7},(_,i)=>shift(week,i));
   $('#week-label').textContent=`${fmtDate(week,{day:'numeric',month:'long'})} تا ${fmtDate(shift(week,6),{day:'numeric',month:'long',year:'numeric'})}`;
-  $('#day-heads').innerHTML='<div class="tz">تهران</div>'+days.map(d=>`<button class="day-head ${d===selected?'chosen':''} ${d===today?'today':''}" data-day="${d}" type="button"><span>${fmtDate(d,{weekday:'long'})}</span><strong>${fmtDate(d,{day:'numeric'})}</strong><small>${fmtDate(d,{month:'long'})}${d===today?' · امروز':''}</small></button>`).join('');
+  $('#day-heads').innerHTML='<div class="tz">تهران</div>'+days.map(d=>`<button class="day-head ${d===selected?'chosen':''} ${d===today?'today':''}" data-day="${d}" type="button" aria-pressed="${d===selected?'true':'false'}"><span>${fmtDate(d,{weekday:'long'})}</span><strong>${fmtDate(d,{day:'numeric'})}</strong><small>${fmtDate(d,{month:'long'})}${d===today?' · امروز':''}</small></button>`).join('');
   const grid=$('#time-grid');grid.innerHTML='';
   const labels=document.createElement('div');labels.className='hour-labels';for(let h=0;h<24;h++){const t=document.createElement('span');t.style.top=(h*50)+'px';t.textContent=fmtTime(h*60);labels.append(t);}grid.append(labels);
   days.forEach((d,idx)=>{const col=document.createElement('div');col.className='day-column'+(d===selected?' chosen':'');col.dataset.day=d;
-    for(let m=0;m<1440;m+=30){const hit=document.createElement('button');hit.type='button';hit.className='slot-hit';hit.style.top=(m/60*50)+'px';hit.dataset.day=d;hit.dataset.minute=m;hit.setAttribute('aria-label',`${fmtDate(d)} ${fmtTime(m)}`);if(d<today||(d===today&&m<currentMinute()))hit.disabled=true;col.append(hit);}
+    if(selectedSlot&&selectedSlot.day===d&&selectedSlot.end>selectedSlot.start){const range=document.createElement('div');range.className='selected-range';range.style.top=(selectedSlot.start/60*50)+'px';range.style.height=Math.max((selectedSlot.end-selectedSlot.start)/60*50,12)+'px';col.append(range);}
+    for(let m=0;m<1440;m+=30){const hit=document.createElement('button');hit.type='button';hit.className='slot-hit'+(selectedSlot&&selectedSlot.day===d&&selectedSlot.start===m?' selected-slot':'');hit.style.top=(m/60*50)+'px';hit.dataset.day=d;hit.dataset.minute=m;hit.setAttribute('aria-label',`${fmtDate(d)} ${fmtTime(m)}`);if(d<today||(d===today&&m<currentMinute()))hit.disabled=true;col.append(hit);}
     const dayBookings=bookings.filter(b=>b.day===d);dayBookings.forEach((b,i)=>{const card=document.createElement('div');card.className='booking '+(b.mine?'mine':'tone-'+(i%3));card.style.top=(b.start/60*50)+'px';card.style.height=Math.max((b.end-b.start)/60*50,20)+'px';card.title=`${b.title} | ${b.name} | ${fmtTime(b.start)} تا ${fmtTime(b.end)}`;
       card.innerHTML=`<strong>${esc(b.title)}</strong><span>${esc(b.name)} · ${fa(b.people_count)} نفر</span><small>${fmtTime(b.start)} – ${fmtTime(b.end)}</small>`;
       if(currentUser&&(currentUser.role==='admin'||b.mine)){const del=document.createElement('button');del.className='delete-mini';del.type='button';del.textContent='×';del.title='حذف رزرو';del.addEventListener('click',e=>{e.stopPropagation();deleteBooking(b)});card.append(del)}
@@ -112,27 +181,88 @@ function renderBookings(){
   const active=bookings.find(b=>b.day===today&&b.start<=currentMinute()&&b.end>currentMinute());const next=bookings.filter(b=>b.day===today&&b.start>currentMinute()).sort((a,b)=>a.start-b.start)[0];
   $('#room-state').textContent=active?'اتاق در حال استفاده است':'برنامه اتاق';$('#room-subtitle').textContent=active?`${active.name} · ${fmtTime(active.start)} تا ${fmtTime(active.end)}`:next?`رزرو بعدی امروز: ${next.name}، ساعت ${fmtTime(next.start)}`:'وضعیت و زمان‌های رزروشده در تقویم مشخص است.';
   renderBookingForm();renderAgenda();
-  document.querySelectorAll('.day-head').forEach(el=>el.addEventListener('click',()=>{selected=el.dataset.day;renderBookings()}));
-  document.querySelectorAll('.slot-hit').forEach(el=>el.addEventListener('click',()=>{selected=el.dataset.day;const start=Number(el.dataset.minute);renderBookings();const startSel=$('#start-time'),endSel=$('#end-time');if(startSel){startSel.value=String(start);endSel.value=String(Math.min(start+60,1440));$('#selected-date-label').textContent=fmtDate(selected,{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#booking-name')?.focus({preventScroll:true});if(innerWidth<950)$('#booking-card').scrollIntoView({behavior:'smooth',block:'start'});}}));
+  document.querySelectorAll('.day-head').forEach(el=>el.addEventListener('click',()=>{selected=el.dataset.day;if(selectedSlot&&selectedSlot.day!==selected)selectedSlot=null;renderBookings()}));
+  document.querySelectorAll('.slot-hit').forEach(el=>el.addEventListener('click',()=>{selected=el.dataset.day;const start=Number(el.dataset.minute);selectedSlot={day:selected,start,end:Math.min(start+60,1440)};renderBookings();const startSel=$('#start-time'),endSel=$('#end-time');if(startSel){startSel.value=String(selectedSlot.start);endSel.value=String(selectedSlot.end);updateSelectionSummary();$('#booking-name')?.focus({preventScroll:true});if(innerWidth<950)$('#booking-card').scrollIntoView({behavior:'smooth',block:'start'});}}));
 }
 function currentMinute(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':').map(Number);return parts[0]*60+parts[1]}
-function renderBookingForm(){if(!currentUser)return;const admin=currentUser.role==='admin';$('#booking-card').innerHTML=`<form class="booking-form" id="booking-form" autocomplete="on"><div class="panel-heading"><span class="mini-icon">＋</span><div><h2>ثبت رزرو جدید</h2><p>اطلاعات رزرو و بازه زمانی را وارد کنید.</p></div></div>${admin?'<div class="admin-panel"><strong>حساب مدیر</strong><p>می‌توانید رزروهای کاربران را هم از برنامه حذف کنید. فقط اطلاعات لازم برای رزرو را ثبت کنید.</p></div>':''}<div class="selected-date" id="selected-date-label">▦ ${fmtDate(selected,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div><div class="field"><label for="booking-name">نام رزروکننده</label><input id="booking-name" name="name" required maxlength="70" minlength="2" placeholder="نام و نام خانوادگی" autocomplete="name"></div><div class="field"><label for="booking-phone">شماره موبایل تماس</label><input id="booking-phone" name="phone" required maxlength="18" inputmode="tel" placeholder="مثلاً 09123456789" autocomplete="tel"></div><div class="row-fields"><div class="field"><label for="people-count">تعداد افراد</label><input id="people-count" name="people_count" type="number" min="1" max="50" value="1" required></div><div class="field"><label for="booking-title">موضوع / عنوان</label><input id="booking-title" name="title" required minlength="2" maxlength="120" placeholder="جلسه، کار گروهی…"></div></div><div class="time-fields"><div class="field"><label for="start-time">از ساعت</label><select id="start-time" name="start" required>${timeOptions(false)}</select></div><div class="field"><label for="end-time">تا ساعت</label><select id="end-time" name="end" required>${timeOptions(true)}</select></div></div><button class="btn primary" type="submit" style="width:100%">ثبت رزرو</button><div class="form-note">بازه رزرو با رزروهای ثبت‌شده نباید تداخل داشته باشد.</div></form>`;
-  $('#start-time').value='540';$('#end-time').value='600';$('#start-time').addEventListener('change',()=>{const s=Number($('#start-time').value),e=Number($('#end-time').value);if(e<=s)$('#end-time').value=String(Math.min(s+60,1440))});
+function updateSelectionSummary(){
+  const label=$('#selection-summary');
+  if(!label)return;
+  const start=$('#start-time'),end=$('#end-time');
+  const s=start?Number(start.value):selectedSlot?.start;
+  const e=end?Number(end.value):selectedSlot?.end;
+  label.textContent=Number.isFinite(s)&&Number.isFinite(e)&&e>s
+    ? `زمان انتخاب‌شده: ${fmtDate(selected,{weekday:'long',day:'numeric',month:'long'})}، ساعت ${fmtTime(s)} تا ${fmtTime(e)}`
+    : 'برای انتخاب زمان، روی یک بازه خالی در تقویم بزنید.';
+}
+function renderBookingForm(){
+  if(!currentUser){$('#booking-card').innerHTML='';bookingFormRole=null;return;}
+  const admin=currentUser.role==='admin';
+  if($('#booking-form')&&bookingFormRole===currentUser.role){
+    $('#selected-date-label').textContent='▦ '+fmtDate(selected,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    updateSelectionSummary();
+    return;
+  }
+  bookingFormRole=currentUser.role;$('#booking-card').innerHTML=`<form class="booking-form" id="booking-form" autocomplete="on"><div class="panel-heading"><span class="mini-icon">＋</span><div><h2>ثبت رزرو جدید</h2><p>اطلاعات رزرو و بازه زمانی را وارد کنید.</p></div></div>${admin?'<div class="admin-panel"><strong>حساب مدیر</strong><p>می‌توانید رزروهای کاربران را هم از برنامه حذف کنید. فقط اطلاعات لازم برای رزرو را ثبت کنید.</p></div>':''}<div class="selected-date" id="selected-date-label">▦ ${fmtDate(selected,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div><div class="field"><label for="booking-name">نام رزروکننده</label><input id="booking-name" name="name" required maxlength="70" minlength="2" placeholder="نام و نام خانوادگی" autocomplete="name"></div><div class="field"><label for="booking-phone">شماره موبایل تماس</label><input id="booking-phone" name="phone" required maxlength="18" inputmode="tel" placeholder="مثلاً 09123456789" autocomplete="tel"></div><div class="row-fields"><div class="field"><label for="people-count">تعداد افراد</label><input id="people-count" name="people_count" type="number" min="1" max="50" value="1" required></div><div class="field"><label for="booking-title">موضوع / عنوان</label><input id="booking-title" name="title" required minlength="2" maxlength="120" placeholder="جلسه، کار گروهی…"></div></div><div class="time-fields"><div class="field"><label for="start-time">از ساعت</label><select id="start-time" name="start" required>${timeOptions(false)}</select></div><div class="field"><label for="end-time">تا ساعت</label><select id="end-time" name="end" required>${timeOptions(true)}</select></div></div><div id="selection-summary" class="selection-summary">برای انتخاب زمان، روی یک بازه خالی در تقویم بزنید.</div><button class="btn primary" type="submit" style="width:100%">ثبت رزرو</button><div class="form-note">رزروهای هم‌زمان قابل ثبت نیستند. ساعت‌ها با گام ۱۵ دقیقه انتخاب می‌شوند.</div></form>`;
+  $('#start-time').value=selectedSlot&&selectedSlot.day===selected?String(selectedSlot.start):'540';$('#end-time').value=selectedSlot&&selectedSlot.day===selected?String(selectedSlot.end):'600';
+  $('#start-time').addEventListener('change',()=>{const s=Number($('#start-time').value),e=Number($('#end-time').value);if(e<=s)$('#end-time').value=String(Math.min(s+60,1440));syncSelectionFromForm()});
+  $('#end-time').addEventListener('change',()=>{const s=Number($('#start-time').value),e=Number($('#end-time').value);if(e<=s){$('#end-time').value=String(Math.min(s+15,1440));}syncSelectionFromForm()});
   $('#booking-form').addEventListener('submit',submitBooking);
+  updateSelectionSummary();
+}
+function syncSelectionFromForm(){
+  const start=$('#start-time'),end=$('#end-time');
+  if(!start||!end)return;
+  const s=Number(start.value),e=Number(end.value);
+  if(e>s)selectedSlot={day:selected,start:s,end:e};
+  updateSelectionSummary();
+  renderBookings();
+}
+async function loadPendingUsers(){
+  if(!currentUser||currentUser.role!=='admin'||pendingUsersLoading)return;
+  pendingUsersLoading=true;
+  try{
+    const data=await api('/api/admin/users');
+    const users=data.users||[];
+    $('#pending-count').textContent=fa(users.length);
+    if(!users.length){$('#pending-list').innerHTML='<div class="pending-empty">درخواست تأییدنشده‌ای وجود ندارد. حساب‌های جدید در این بخش نمایش داده می‌شوند.</div>';return;}
+    $('#pending-list').innerHTML=users.map(u=>{const createdDay=(u.created_at||'').slice(0,10);const createdLabel=/^\d{4}-\d{2}-\d{2}$/.test(createdDay)?fmtDate(createdDay,{day:'numeric',month:'long',year:'numeric'}):'—';return `<article class="pending-user"><div class="pending-avatar">${esc((u.full_name||u.username||'?').trim().charAt(0))}</div><div class="pending-meta"><strong>${esc(u.full_name)}</strong><span dir="ltr" style="text-align:right">@${esc(u.username)}</span><small>تاریخ درخواست: ${esc(createdLabel)}</small></div><div class="pending-actions"><button class="btn approve" type="button" data-approval="approve" data-user-id="${u.id}">تأیید حساب</button><button class="btn reject" type="button" data-approval="reject" data-user-id="${u.id}">رد درخواست</button></div></article>`}).join('');
+    $('#pending-list').querySelectorAll('[data-approval]').forEach(btn=>btn.addEventListener('click',()=>reviewAccount(Number(btn.dataset.userId),btn.dataset.approval)));
+  }catch(e){$('#pending-list').innerHTML=`<div class="pending-empty">دریافت درخواست‌ها ناموفق بود: ${esc(e.message||'خطای سرور')}</div>`;}
+  finally{pendingUsersLoading=false;}
+}
+async function reviewAccount(userId,action){
+  if(!Number.isInteger(userId)||userId<1)return;
+  const message=action==='approve'?'این حساب تأیید و فعال شود؟':'این درخواست رد و حساب ثبت‌نشده حذف شود؟';
+  if(!confirm(message))return;
+  const buttons=[...document.querySelectorAll(`[data-user-id="${userId}"]`)];buttons.forEach(b=>b.disabled=true);
+  try{
+    await api('/api/admin/users/approval',{method:'POST',body:{user_id:userId,action}});
+    toast(action==='approve'?'حساب کاربری تأیید و فعال شد.':'درخواست رد شد.');
+    await loadPendingUsers();
+  }catch(e){toast(e.message||'عملیات انجام نشد.');buttons.filter(b=>b.isConnected).forEach(b=>b.disabled=false);}
 }
 function renderAgenda(){const list=$('#agenda-list'),daily=bookings.filter(b=>b.day===selected).sort((a,b)=>a.start-b.start);$('#agenda-title').textContent='رزروهای '+fmtDate(selected,{weekday:'long',day:'numeric',month:'long'});$('#day-count').textContent=fa(daily.length)+' رزرو';if(!daily.length){list.innerHTML='<div class="agenda-empty">برای این روز رزروی ثبت نشده است.</div>';return;}list.innerHTML=daily.map((b)=>{const canDelete=currentUser&&(currentUser.role==='admin'||b.mine);return `<div class="agenda-row"><div class="avatar">${esc((b.name||'?').trim().charAt(0))}</div><div class="agenda-name"><span>${esc(b.title)}</span><small>${esc(b.name)}${b.mine?' · رزرو شما':''}</small></div><div class="agenda-details">${fa(b.people_count)} نفر${b.phone?`<br>تماس: ${esc(b.phone)}`:''}</div><div class="agenda-time">${fmtTime(b.start)} — ${fmtTime(b.end)}</div>${canDelete?`<button class="btn danger" data-delete="${b.id}" type="button">حذف</button>`:''}</div>`}).join('');list.querySelectorAll('[data-delete]').forEach(btn=>btn.addEventListener('click',()=>deleteBooking(daily.find(b=>String(b.id)===btn.dataset.delete))));}
 async function submitBooking(e){e.preventDefault();if(!currentUser){openAuth('login');return;}if(busy)return;busy=true;const button=e.submitter;button.disabled=true;const data={day:selected,name:$('#booking-name').value.trim(),phone:digits($('#booking-phone').value).trim(),people_count:Number($('#people-count').value),title:$('#booking-title').value.trim(),start:Number($('#start-time').value),end:Number($('#end-time').value)};try{await api('/api/bookings',{method:'POST',body:data});toast('رزرو با موفقیت ثبت شد.');showError('');$('#booking-title').value='';await loadBookings();}catch(err){showError(err.message);await loadBookings()}finally{busy=false;button.disabled=false}}
 async function deleteBooking(b){if(!b||busy)return;const ok=confirm(`رزرو «${b.title}» برای ${b.name} از ${fmtTime(b.start)} تا ${fmtTime(b.end)} حذف شود؟`);if(!ok)return;busy=true;try{await api('/api/bookings?id='+encodeURIComponent(b.id),{method:'DELETE'});toast('رزرو حذف شد.');showError('');await loadBookings()}catch(e){showError(e.message)}finally{busy=false}}
 function openAuth(mode='login'){
-  authMode=mode;const root=$('#modal-root');root.innerHTML=`<div class="modal-backdrop" id="auth-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="modal-close" type="button" id="auth-close" aria-label="بستن">×</button><div class="mini-icon" style="width:48px;height:48px;font-size:24px">♙</div><h2 id="auth-title">${mode==='login'?'ورود به هم‌اتاق':'ساخت حساب کاربری'}</h2><p>${mode==='login'?'برای ثبت رزرو با نام کاربری و رمز عبور خود وارد شوید.':'یک حساب شخصی بسازید تا بتوانید رزرو ثبت کنید و رزروهای خود را مدیریت کنید.'}</p><div class="auth-tabs"><button type="button" id="tab-login" class="${mode==='login'?'active':''}">ورود</button><button type="button" id="tab-register" class="${mode==='register'?'active':''}">ثبت‌نام</button></div><form id="auth-form">${mode==='register'?'<div class="field"><label for="auth-fullname">نام و نام خانوادگی</label><input id="auth-fullname" name="full_name" minlength="2" maxlength="100" required autocomplete="name" placeholder="نام شما"></div>':''}<div class="field"><label for="auth-username">نام کاربری</label><input id="auth-username" name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_.-]{3,32}" required autocomplete="username" placeholder="حداقل ۳ نویسه انگلیسی" dir="ltr"></div><div class="field"><label for="auth-password">رمز عبور</label><input id="auth-password" name="password" type="password" minlength="${mode==='register'?'10':'1'}" maxlength="200" required autocomplete="${mode==='register'?'new-password':'current-password'}" placeholder="${mode==='register'?'حداقل ۱۰ نویسه':''}" dir="ltr"></div><div id="auth-error" class="error hidden"></div><div class="modal-actions"><button class="btn primary" type="submit">${mode==='login'?'ورود':'ثبت‌نام و ورود'}</button></div></form></section></div>`;
+  authMode=mode;const root=$('#modal-root');root.innerHTML=`<div class="modal-backdrop" id="auth-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button class="modal-close" type="button" id="auth-close" aria-label="بستن">×</button><div class="mini-icon" style="width:48px;height:48px;font-size:24px">♙</div><h2 id="auth-title">${mode==='login'?'ورود به هم‌اتاق':'ساخت حساب کاربری'}</h2><p>${mode==='login'?'برای ثبت رزرو با نام کاربری و رمز عبور خود وارد شوید.':'درخواست حساب را ثبت کنید. امکان ورود و رزرو پس از تأیید مدیر فعال می‌شود.'}</p><div class="auth-tabs"><button type="button" id="tab-login" class="${mode==='login'?'active':''}">ورود</button><button type="button" id="tab-register" class="${mode==='register'?'active':''}">ثبت‌نام</button></div><form id="auth-form">${mode==='register'?'<div class="field"><label for="auth-fullname">نام و نام خانوادگی</label><input id="auth-fullname" name="full_name" minlength="2" maxlength="100" required autocomplete="name" placeholder="نام شما"></div>':''}<div class="field"><label for="auth-username">نام کاربری</label><input id="auth-username" name="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_.-]{3,32}" required autocomplete="username" placeholder="حداقل ۳ نویسه انگلیسی" dir="ltr"></div><div class="field"><label for="auth-password">رمز عبور</label><input id="auth-password" name="password" type="password" minlength="${mode==='register'?'10':'1'}" maxlength="200" required autocomplete="${mode==='register'?'new-password':'current-password'}" placeholder="${mode==='register'?'حداقل ۱۰ نویسه':''}" dir="ltr"></div><div id="auth-error" class="error hidden"></div><div class="modal-actions"><button class="btn primary" type="submit">${mode==='login'?'ورود':'ارسال درخواست تأیید'}</button></div></form></section></div>`;
   $('#auth-close').addEventListener('click',closeModal);$('#auth-backdrop').addEventListener('click',e=>{if(e.target.id==='auth-backdrop')closeModal()});$('#tab-login').addEventListener('click',()=>openAuth('login'));$('#tab-register').addEventListener('click',()=>openAuth('register'));$('#auth-form').addEventListener('submit',submitAuth);$('#auth-username').focus();
 }
 function closeModal(){$('#modal-root').innerHTML=''}
-async function submitAuth(e){e.preventDefault();const btn=e.submitter,err=$('#auth-error');btn.disabled=true;err.classList.add('hidden');const body={username:$('#auth-username').value.trim(),password:$('#auth-password').value};if(authMode==='register')body.full_name=$('#auth-fullname').value.trim();try{const res=await api(authMode==='login'?'/api/login':'/api/register',{method:'POST',body});currentUser=res.user;closeModal();updateAuthUI();await loadBookings();toast(`خوش آمدید، ${currentUser.full_name}`);}catch(e2){err.textContent=e2.message;err.classList.remove('hidden')}finally{btn.disabled=false}}
+async function submitAuth(e){e.preventDefault();const btn=e.submitter,err=$('#auth-error');btn.disabled=true;err.classList.add('hidden');const body={username:$('#auth-username').value.trim(),password:$('#auth-password').value};if(authMode==='register')body.full_name=$('#auth-fullname').value.trim();try{const res=await api(authMode==='login'?'/api/login':'/api/register',{method:'POST',body});if(authMode==='register'){showRegistrationPending();toast('درخواست حساب ثبت شد.');return;}currentUser=res.user;closeModal();updateAuthUI();await loadBookings();toast(`خوش آمدید، ${currentUser.full_name}`);}catch(e2){err.textContent=e2.message;err.classList.remove('hidden')}finally{if(btn.isConnected)btn.disabled=false}}
+function showRegistrationPending(){
+  const root=$('#modal-root');
+  root.innerHTML=`<div class="modal-backdrop" id="pending-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="pending-title"><button class="modal-close" type="button" id="pending-close" aria-label="بستن">×</button><div class="mini-icon" style="width:52px;height:52px;font-size:24px;background:#edf6ed;color:#2c7245">✓</div><h2 id="pending-title">درخواست حساب ثبت شد</h2><p>حساب شما هنوز فعال نیست. مدیر سامانه باید درخواست را تأیید کند؛ پس از تأیید می‌توانید با همین نام کاربری و رمز عبور وارد شوید.</p><div class="modal-actions"><button class="btn primary" type="button" id="pending-login">رفتن به ورود</button><button class="btn" type="button" id="pending-dismiss">بستن</button></div></section></div>`;
+  $('#pending-close').addEventListener('click',closeModal);
+  $('#pending-dismiss').addEventListener('click',closeModal);
+  $('#pending-backdrop').addEventListener('click',e=>{if(e.target.id==='pending-backdrop')closeModal()});
+  $('#pending-login').addEventListener('click',()=>openAuth('login'));
+}
 async function logout(){if(busy)return;try{await api('/api/logout',{method:'POST',body:{}});currentUser=null;updateAuthUI();toast('از حساب کاربری خارج شدید.');await loadBookings()}catch(e){showError(e.message)}}
 function exportWeek(){window.location.href=`/api/export?from=${encodeURIComponent(week)}&to=${encodeURIComponent(shift(week,6))}`;}
-function changeWeek(delta){selected=shift(selected,delta*7);week=weekStart(selected);loadBookings();}
-$('#auth-btn').addEventListener('click',()=>openAuth('login'));$('#logout-btn').addEventListener('click',logout);$('#prompt-login').addEventListener('click',()=>openAuth('login'));$('#prompt-register').addEventListener('click',()=>openAuth('register'));$('#export-btn').addEventListener('click',exportWeek);$('#prev-week').addEventListener('click',()=>changeWeek(-1));$('#next-week').addEventListener('click',()=>changeWeek(1));$('#this-week').addEventListener('click',()=>{selected=today;week=weekStart(today);loadBookings()});$('#refresh-btn').addEventListener('click',loadBookings);
+function changeWeek(delta){selected=shift(selected,delta*7);week=weekStart(selected);selectedSlot=null;loadBookings();}
+$('#auth-btn').addEventListener('click',()=>openAuth('login'));$('#logout-btn').addEventListener('click',logout);$('#prompt-login').addEventListener('click',()=>openAuth('login'));$('#prompt-register').addEventListener('click',()=>openAuth('register'));$('#export-btn').addEventListener('click',exportWeek);$('#prev-week').addEventListener('click',()=>changeWeek(-1));$('#next-week').addEventListener('click',()=>changeWeek(1));$('#this-week').addEventListener('click',()=>{selected=today;week=weekStart(today);selectedSlot=null;loadBookings()});$('#refresh-btn').addEventListener('click',loadBookings);
 async function start(){try{const r=await api('/api/session');currentUser=r.user;}catch(e){showError('ارتباط با سرور برقرار نشد. '+e.message)}updateAuthUI();await loadBookings();const timeline=$('#timeline');setTimeout(()=>{timeline.scrollTop=8*50},80);pollTimer=setInterval(()=>{today=localDay();loadBookings()},15000)}
 start();
 </script>
