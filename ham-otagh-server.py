@@ -546,19 +546,42 @@ class Handler(BaseHTTPRequestHandler):
             raise ApiError(400, "ساعت شروع و پایان معتبر نیست.")
         if start < 0 or end > 1440 or start >= end or start % 15 or end % 15:
             raise ApiError(400, "بازه ساعت باید معتبر و مضربی از ۱۵ دقیقه باشد.")
+        repeat_weekly = data.get("repeat_weekly", False)
+        if not isinstance(repeat_weekly, bool):
+            raise ApiError(400, "گزینه تکرار هفتگی نامعتبر است.")
+        if repeat_weekly and user["role"] != "admin":
+            raise ApiError(403, "فقط مدیر سامانه می‌تواند رزرو تکرارشونده ثبت کند.")
+
+        repeat_weeks = data.get("repeat_weeks", 1)
+        if isinstance(repeat_weeks, bool) or not isinstance(repeat_weeks, int):
+            raise ApiError(400, "تعداد هفته‌های تکرار باید یک عدد صحیح باشد.")
+        if repeat_weekly and not 1 <= repeat_weeks <= 52:
+            raise ApiError(400, "تعداد هفته‌های تکرار باید بین ۱ تا ۵۲ باشد.")
+        if not repeat_weekly:
+            repeat_weeks = 1
+
+        # The selected date counts as week one; each next occurrence is seven days later.
+        occurrence_days = [date.fromisoformat(day) + timedelta(days=7 * i)
+                           for i in range(repeat_weeks)]
         with db_connect() as con:
             con.execute("BEGIN IMMEDIATE")
-            clash = con.execute("SELECT id FROM bookings WHERE day=? AND start_minute < ? AND end_minute > ? LIMIT 1",
-                                (day, end, start)).fetchone()
-            if clash:
-                con.rollback()
-                raise ApiError(409, "این بازه زمانی قبلاً رزرو شده است؛ زمان دیگری انتخاب کنید.")
-            cur = con.execute("""INSERT INTO bookings(user_id,day,name,title,phone,people_count,start_minute,end_minute,created_at)
-                                VALUES(?,?,?,?,?,?,?,?,?)""",
-                              (user["id"], day, name, title, phone, people, start, end, iso_now()))
-            booking_id = cur.lastrowid
+            for occurrence_day in occurrence_days:
+                occurrence_iso = occurrence_day.isoformat()
+                clash = con.execute(
+                    "SELECT id FROM bookings WHERE day=? AND start_minute < ? AND end_minute > ? LIMIT 1",
+                    (occurrence_iso, end, start)).fetchone()
+                if clash:
+                    con.rollback()
+                    raise ApiError(409, f"در تاریخ {occurrence_iso} این بازه زمانی قبلاً رزرو شده است؛ برای جلوگیری از ثبت ناقص، هیچ رزروی ایجاد نشد.")
+            booking_ids = []
+            for occurrence_day in occurrence_days:
+                cur = con.execute("""INSERT INTO bookings(user_id,day,name,title,phone,people_count,start_minute,end_minute,created_at)
+                                    VALUES(?,?,?,?,?,?,?,?,?)""",
+                                  (user["id"], occurrence_day.isoformat(), name, title, phone, people, start, end, iso_now()))
+                booking_ids.append(cur.lastrowid)
             con.commit()
-        self.send_json(201, {"ok": True, "id": booking_id})
+        self.send_json(201, {"ok": True, "id": booking_ids[0], "count": len(booking_ids),
+                             "repeat_weekly": repeat_weekly, "weeks": len(booking_ids)})
 
     def export_csv(self, query):
         start_day, end_day = self.range_from_query(query)
